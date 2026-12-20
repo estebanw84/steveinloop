@@ -323,7 +323,7 @@ lanes.innerHTML=X.map(x=>`<div class="lane${x[3]?' now':''}"><div class="lab"><b
 const nl=document.createElement('div');nl.className='now-line';lanes.appendChild(nl);
 const place=()=>{const c=lanes.querySelector('.clipz');if(c)nl.style.left=(c.offsetLeft+c.offsetWidth*pc(2026.96)/100)+'px'};
 const ro=new ResizeObserver(place);ro.observe(lanes);place();
-const T=[['After Effects',B],['Premiere',B],['Illustrator',R],['Cinema 4D',I],['ElevenLabs',R],['HeyGen',B],['Higgsfield',R],['Google Flow (Veo)',B],['N8N',I],['Claude',R],['ChatGPT',I]];
+const T=[['After Effects',B],['Premiere',B],['Illustrator',R],['Cinema 4D',I],['ElevenLabs',R],['HeyGen',B],['Higgsfield',R],['Google Flow (Veo)',B],['N8N',I],['Claude',R],['ChatGPT',I],['GitHub',B],['Vercel',R]];
 $('tools').innerHTML=T.map(t=>`<div class="l"><span class="sw" style="background:${t[1]}"></span><span>${t[0]}</span><span class="mono">fx</span></div>`).join('');
 $('lc').textContent=T.length+' layers';
 const t0=performance.now(),tc=$('tc'),p=n=>String(n).padStart(2,'0');
