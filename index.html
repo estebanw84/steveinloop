@@ -78,9 +78,9 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
 .keys span{opacity:.7;font-size:15px}
 .keys .d{position:absolute;top:2px;left:0;width:20px;height:20px;background:var(--red);transform:rotate(45deg);opacity:1}
 .keys div:nth-child(odd) .d{background:var(--blue)}
-.playhead{position:absolute;top:-14px;height:64px;width:2px;background:var(--red);left:0;animation:sweep 7s linear infinite}
+.keys .playhead{position:absolute;top:-14px;height:64px;width:2px;background:var(--red);left:0;animation:sweep 7s linear infinite}
 
-.work{background:linear-gradient(180deg,#07060d,#150c2c);color:var(--ink)}
+.work{padding-bottom:clamp(32px,4vw,56px);background:linear-gradient(180deg,#07060d,#150c2c);color:var(--ink)}
 .work .head{border-color:var(--line)}
 .work .head .mono{color:var(--soft)}
 .grp{margin-top:clamp(40px,5vw,72px)}
@@ -116,6 +116,7 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
 .lb .box{flex:none;position:relative;background:#000;max-width:100%}
 .lb .pvmsg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#f3f2ee;font-size:17px;background:var(--grad)}
 .lb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.note:empty{display:none}
 .note{margin-top:14px;color:var(--soft);font-size:14px}
 .nle{margin-top:28px;border:2px solid var(--line)}
 .ruler,.lane{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr)}
@@ -133,6 +134,7 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
 .nle-body{position:relative}
 .now-line{position:absolute;top:0;bottom:0;width:2px;background:var(--red);z-index:2}
 
+#timeline{padding-top:clamp(32px,4vw,56px);padding-bottom:clamp(32px,4vw,56px)}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);margin-top:48px}
 .about .say{font-size:clamp(24px,2.7vw,36px);line-height:1.18;font-weight:600;font-stretch:90%;letter-spacing:-.015em;max-width:none}
 .about .say em{font-style:normal;background:linear-gradient(90deg,#8f8bff,#d77ff2);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -165,7 +167,7 @@ footer{background:#07060d;color:var(--ink);display:flex;justify-content:space-be
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:900px){.bar nav{display:none}.bar{grid-template-columns:1fr auto}.lede,.about{grid-template-columns:minmax(0,1fr)}.go{justify-content:flex-start}.svc{grid-template-columns:minmax(0,1fr) 120px}.svc p{grid-column:1/-1;grid-row:2}.keys{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.keys::before,.playhead{display:none}}
 @media(max-width:639px){.lb .mid{flex-wrap:wrap;justify-content:center}.lb .box{order:-1;flex-basis:auto}}
-@media(max-width:560px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.ruler,.lane{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}.lane .lab span{display:none}.head{grid-template-columns:minmax(0,1fr)}.head .mono{text-align:left}}
+@media(max-width:560px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.ruler,.lane{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}.lane .lab span{display:none}.ticks span:first-child{transform:none;left:6px!important}.head{grid-template-columns:minmax(0,1fr)}.head .mono{text-align:left}}
 </style>
 </head>
 <body>
@@ -276,7 +278,7 @@ $('tick').innerHTML=words+words;
 const B='#4b46f0',R='#c447e8',I='#07060d',Wt='#ffffff',G1='linear-gradient(135deg,#4b46f0,#8a3fd0)',G2='linear-gradient(135deg,#7a35c8,#e08af5)';
 const G=[
  ['16:9','Brand & product films','Horizontal pieces for web, YouTube and presentations.','16/9','300px',[
-  [1256778085,'Industry Report 2025','01:00','2239887186-a236a7f50e525e9bd1bb7093bb21417401ceb70225918612b2d1ef8a8ed3f77e'],[1256778084,'TuxCare Radar · Ad','00:48','2239887183-b6b0153d1d32d8f491f3c6fb638809be93c3a8ed46a49de9f333962689c2b000'],[1256776920,'Rent and Fun','00:59','2239885188-d693ec2270ede362abc0f6693fdcde2b357607a28d09f018a6a2d40e84983ba5'],[1256774379,'Latech','00:27','2239880942-c7936e675f0703ba5c23a375746ee2ff3f10f464b8664452f1c581e5d7c1aca5'],[1256774387,'Retro Fest','00:11','2239880961-69710d37822610384bfaee982d339604af7bda901647d4661c57dd9cf0521e02'],[1256774338,'Asterdata','00:10','2239880897-f1e78c524e45f55f5c4dc5e2babeeb48f294797a1d6047da2ff5ff32016a3e9d'],[1256774353,'BP Clean','00:08','2239880928-d570cca9c63961bb59f059074aab4777c827681f5499e5f88c96fe567c67f6fd'],[1256774398,'Verbose Mode · TuxCare','00:07','2239880997-6d71556e4f5588c84552330bb57ed17b5a145f59f520d3efe3324ba1da4bf16e']]],
+  [1256778085,'Industry Report 2025','01:00','2239887186-a236a7f50e525e9bd1bb7093bb21417401ceb70225918612b2d1ef8a8ed3f77e'],[1256778084,'TuxCare Radar · Ad','00:48','2239887183-b6b0153d1d32d8f491f3c6fb638809be93c3a8ed46a49de9f333962689c2b000'],[1256774379,'Latech','00:27','2239880942-c7936e675f0703ba5c23a375746ee2ff3f10f464b8664452f1c581e5d7c1aca5'],[1256776920,'Rent and Fun','00:59','2239885188-d693ec2270ede362abc0f6693fdcde2b357607a28d09f018a6a2d40e84983ba5'],[1256774387,'Retro Fest','00:11','2239880961-69710d37822610384bfaee982d339604af7bda901647d4661c57dd9cf0521e02'],[1256774338,'Asterdata','00:10','2239880897-f1e78c524e45f55f5c4dc5e2babeeb48f294797a1d6047da2ff5ff32016a3e9d'],[1256774353,'BP Clean','00:08','2239880928-d570cca9c63961bb59f059074aab4777c827681f5499e5f88c96fe567c67f6fd'],[1256774398,'Verbose Mode · TuxCare','00:07','2239880997-6d71556e4f5588c84552330bb57ed17b5a145f59f520d3efe3324ba1da4bf16e']]],
  ['9:16','App & performance ads','Vertical ads for Stories, Reels and TikTok, built around CTR, ROI and CAC.','9/16','170px',[
   [1256776897,'Facetune · Tutorial','00:42','2239885196-6b2a433693a4e2514bb0cdc571cc52278dae703a4241e6765676838fb64c5cbf'],[1256776892,'Facetune · Purple','00:14','2239885144-554cd3e80247290da5cf337b495d365d61039d572de832811767e3fde7c9e3e0'],[1256776942,'Videoleap · Pick','00:20','2239885239-f47822ded9514484b7852b105447097125dfdd360b85f0a450a3db7b201a5da1'],[1256776860,'Beatleap · Organic','00:34','2239885108-3d70c2741cec05ae2903853cdbcdc0c59766357f095678dbaf667d1fd4eae70d'],[1256776861,'Beatleap · Mistakes','00:22','2239885106-d0679c881519bdd9d13d6b4de0e253386482c618700640d0ed00375484d0d918'],[1256776874,'Boosted · Live','00:35','2239885125-1b42f569b2d4c7944ab015c586b20e9498a1bee80c3ea5b9aea0665caf6a64af'],[1256776858,'Boosted · Customers','00:22','2239885091-361ff9aaa21555de381b75652fda7695b04579292c3b79c9a4d9464430c9ba32'],[1256776883,'Boosted · Production','00:11','2239885112-aa63e061e7994b2d49bd8bb0475f2ab85934bb6bdc1686ae96b1705a61f2c351'],[1256776859,'Boosted · Baby','00:09','2239885079-5c7c1b2a53677ef2ab2210552325e287dc25ca10ac1a546adcd944ddc08a74e0'],[1256776961,'WPT Casino','00:30','2239885261-a39a6aa779a12871b8aa7ac0f3a008d7da05f24b719d391b60d7e400c92245c6'],[1256776919,'Miami Tengo Pasos','00:27','2239885235-7c83e5fc7c5d373c8104d8f07c265baaa53a3434059420e478b2e7a5ff6f8953'],[1256776912,'Jax Pool','00:15','2239885183-98a901d97e9cce3a7884b0fb64739aaa30e5bd9d4c3070d0195889c00d1ea4f3']]],
  ['4:5','Direct-response social','Feed ads written and cut to tell one story to one audience.','4/5','210px',[
