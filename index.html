@@ -118,10 +118,6 @@ a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(
 .lb .pvmsg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#f3f2ee;font-size:17px;background:var(--blue)}
 .lb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .note{margin-top:14px;color:#a3a3ae;font-size:14px}
-.also{margin-top:clamp(40px,5vw,72px);border-top:1px solid #2a2b33;padding-top:20px;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:16px}
-.also ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}
-.also li{font-weight:700;font-stretch:110%}
-.also li span{color:#a3a3ae;font-weight:400;font-stretch:100%;margin-left:8px;font-size:14px}
 .nle{margin-top:28px;border:2px solid var(--line)}
 .ruler,.lane{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr)}
 .ruler{border-bottom:2px solid var(--line)}
@@ -168,7 +164,7 @@ footer{background:#0b0b10;color:#f3f2ee;display:flex;justify-content:space-betwe
 @keyframes rx{from{left:0}to{left:100%}}
 @keyframes ry{from{top:100%}to{top:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:900px){.bar nav{display:none}.bar{grid-template-columns:1fr auto}.lede,.about,.also{grid-template-columns:minmax(0,1fr)}.go{justify-content:flex-start}.svc{grid-template-columns:minmax(0,1fr) 120px}.svc p{grid-column:1/-1;grid-row:2}.keys{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.keys::before,.playhead{display:none}}
+@media(max-width:900px){.bar nav{display:none}.bar{grid-template-columns:1fr auto}.lede,.about{grid-template-columns:minmax(0,1fr)}.go{justify-content:flex-start}.svc{grid-template-columns:minmax(0,1fr) 120px}.svc p{grid-column:1/-1;grid-row:2}.keys{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.keys::before,.playhead{display:none}}
 @media(max-width:639px){.lb .mid{flex-wrap:wrap;justify-content:center}.lb .box{order:-1;flex-basis:auto}}
 @media(max-width:560px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.ruler,.lane{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}.lane .lab span{display:none}.head{grid-template-columns:minmax(0,1fr)}.head .mono{text-align:left}}
 </style>
@@ -222,11 +218,6 @@ footer{background:#0b0b10;color:#f3f2ee;display:flex;justify-content:space-betwe
     <div class="head"><h2>Selected work</h2><span class="mono" id="wcount"></span></div>
     <div id="reel"></div>
     <p class="note mono" id="pnote"></p>
-    <div class="also"><span class="mono" style="color:#a3a3ae">Also produced · video coming</span><ul>
-      <li>SecureChain<span>product video, 2026</span></li>
-      <li>Open Source Landscape Report<span>report video for TuxCare, 2026</span></li>
-      <li>KernelCare Enterprise<span>product explainer, 2025</span></li>
-    </ul></div>
   </div>
 </section>
 
