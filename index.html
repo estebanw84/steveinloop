@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esteban Wolman services</title>
+<meta name="claude:search" content="A one-page services website for a senior video and motion producer, styled like a motion designer's workspace. Visitors read services, watch selected videos grouped by format (16:9, 9:16, 4:5, 1:1), each with a blue or red duotone thumbnail, playing in a large overlay player, see experience laid out as an editing timeline, and reach a call to action. It uses huge expanded type on an electric blue field, a red ticker band, a running timecode and morphing shapes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0d12);--ink:light-dark(#0b0b10,#f3f2ee);--soft:light-dark(#5d5d68,#a3a3ae);--line:light-dark(#0b0b10,#f3f2ee);--hair:light-dark(#e4e4ea,#25262f);--blue:#1d34ff;--red:#ff3b1d;--white:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:800;line-height:.92;font-stretch:125%;letter-spacing:-.02em}
+p{margin:0 0 14px;max-width:62ch}
+a{color:inherit}
+.mono{font:500 13px/1.2 "JetBrains Mono",ui-monospace,monospace}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1320px;margin:0 auto}
+a:focus-visible,button:focus-visible,.strip:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+.bar{position:sticky;top:0;z-index:9;background:var(--blue);color:var(--white);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:52px;border-bottom:1px solid rgba(255,255,255,.25)}
+.bar .logo{font-weight:900;font-stretch:125%;font-size:17px;text-decoration:none;letter-spacing:-.01em}
+.bar .tc{text-align:center}
+.bar nav{display:flex;gap:20px;justify-content:flex-end}
+.bar nav a{text-decoration:none;font-weight:600;font-size:15px}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.rec{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px;animation:blink 1s steps(1) infinite}
+
+.hero{background:var(--blue);color:var(--white);position:relative;overflow:hidden;padding-top:clamp(28px,5vw,64px)}
+.hero .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:calc(100%/12) 80px;pointer-events:none}
+.hero .in{position:relative}
+.meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;opacity:.85;margin-bottom:clamp(20px,4vw,48px)}
+.hero h1{font-size:clamp(40px,9.2vw,150px);font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.035em}
+.hero h1 .row{display:flex;align-items:center;gap:.12em;flex-wrap:wrap}
+.hero h1 .slim{font-stretch:62%;font-weight:300}
+.blob{display:inline-block;flex:none;width:.86em;height:.72em;background:var(--red);animation:morph 4.8s cubic-bezier(.7,0,.3,1) infinite}
+.ring{display:inline-block;flex:none;width:.72em;height:.72em;border:.11em solid var(--white);border-radius:50%;border-right-color:transparent;animation:spin 1.6s cubic-bezier(.6,.1,.4,.9) infinite}
+.lede{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,52px)}
+.lede p{font-size:clamp(18px,1.7vw,22px);line-height:1.38;margin:0}
+.lede .who{font-weight:700;font-stretch:110%;font-size:clamp(20px,2vw,26px);margin-bottom:10px;max-width:none}
+.go{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--white)}
+.btn.solid{background:var(--white);color:var(--blue)}
+.btn:hover{background:var(--red);border-color:var(--red);color:var(--white)}
+
+.ticker{background:var(--red);color:var(--white);overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink)}
+.ticker .track{display:inline-flex;animation:tick 32s linear infinite}
+.ticker span{font-weight:800;font-stretch:125%;font-size:clamp(22px,3vw,38px);text-transform:uppercase;padding:14px 0;letter-spacing:-.01em}
+.ticker i{display:inline-block;width:.6em;height:.6em;margin:0 .7em;background:var(--white);vertical-align:.05em;transform:rotate(45deg)}
+
+.sec{padding-block:clamp(56px,8vw,120px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px;border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:8px}
+.head h2{font-size:clamp(40px,7vw,104px);text-transform:uppercase}
+.head .mono{color:var(--soft);text-align:right}
+
+.svc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 120px;gap:clamp(16px,3vw,48px);align-items:center;padding:26px 0;border-bottom:1px solid var(--hair)}
+.svc h3{font-size:clamp(28px,3.9vw,56px);font-stretch:100%;font-weight:800;transition:font-stretch .5s cubic-bezier(.7,0,.3,1),color .3s}
+.svc:hover h3{font-stretch:125%;color:var(--blue)}
+.svc p{color:var(--soft);margin:0;font-size:16px}
+.cw{position:relative;width:120px;height:72px}
+.curve{width:120px;height:72px;overflow:visible;display:block}
+.curve path{fill:none;stroke:var(--ink);stroke-width:2}
+.curve .ax{stroke:var(--hair);stroke-width:1}
+.curve .h{stroke:var(--red);stroke-width:1.5}
+.curve circle{fill:var(--red)}
+.dx{position:absolute;top:0;bottom:0;left:0;width:0;animation:rx 2.4s linear infinite}
+.dy{position:absolute;left:-6px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--blue);animation:ry 2.4s infinite}
+
+.proc{background:var(--ink);color:var(--bg)}
+.proc .head{border-color:var(--bg)}
+.proc .head .mono{color:inherit;opacity:.6}
+.keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;margin-top:56px}
+.keys::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:currentColor;opacity:.35}
+.keys div{position:relative;padding-right:16px}
+.keys b{display:block;font-stretch:125%;font-weight:800;font-size:clamp(20px,2.2vw,30px);margin:30px 0 6px;letter-spacing:-.02em}
+.keys span{opacity:.7;font-size:15px}
+.keys .d{position:absolute;top:2px;left:0;width:20px;height:20px;background:var(--red);transform:rotate(45deg);opacity:1}
+.keys div:nth-child(odd) .d{background:var(--blue)}
+.playhead{position:absolute;top:-14px;height:64px;width:2px;background:var(--red);left:0;animation:sweep 7s linear infinite}
+
+.work{background:#0b0b10;color:#f3f2ee}
+.work .head{border-color:#f3f2ee}
+.work .head .mono{color:#a3a3ae}
+.grp{margin-top:clamp(40px,5vw,72px)}
+.gh{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.gh b{font-weight:900;font-stretch:125%;font-size:clamp(40px,6vw,84px);line-height:.9;letter-spacing:-.04em;color:var(--red)}
+.gh h3{font-size:clamp(22px,2.4vw,32px);font-stretch:110%}
+.gh span{color:#a3a3ae;font-size:15px}
+.bin{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--w)),1fr))}
+.clip{margin:0}
+.pv{position:relative;display:block;width:100%;aspect-ratio:var(--r);border:0;padding:0;background:var(--c);color:var(--t);cursor:pointer;overflow:hidden;text-decoration:none;font:inherit;text-align:left}
+.pv .tc2{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;opacity:.8}
+.pv .nm{position:absolute;left:12px;right:12px;bottom:12px;font-weight:800;font-stretch:115%;font-size:clamp(17px,1.6vw,22px);line-height:1;letter-spacing:-.02em}
+.pv .pl{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:2px solid currentColor;transition:transform .3s cubic-bezier(.7,0,.3,1)}
+.pv .pl::after{content:"";position:absolute;left:21px;top:16px;border:12px solid transparent;border-left:18px solid currentColor;border-right:0}
+.pv:hover .pl,.pv:focus-visible .pl{transform:scale(1.18)}
+.pv:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.pv .sh{position:absolute;inset:auto -20% -40% auto;width:70%;aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.08}
+.pv{isolation:isolate}
+.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(1.08);mix-blend-mode:multiply}
+.pv .gr{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,16,.45) 0,transparent 28%,transparent 55%,rgba(11,11,16,.7) 100%)}
+.pv:has(img){color:#fff}
+.pv:has(img) .sh{display:none}
+.pv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(11,11,16,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.lb.on{display:flex}
+.lb .top{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#f3f2ee}
+.lb .top b{font-weight:800;font-stretch:115%;font-size:clamp(18px,2vw,24px)}
+.lb .x{width:48px;height:48px;flex:none;border:2px solid #f3f2ee;background:none;color:#f3f2ee;font-size:22px;cursor:pointer}
+.lb .x:hover{background:var(--red);border-color:var(--red)}
+.lb .mid{display:flex;align-items:center;gap:14px;max-width:100%}
+.lb .top b{margin-right:auto}
+.lb .nav{width:56px;height:56px;font-size:24px}
+.lb .box{flex:none;position:relative;background:#000;max-width:100%}
+.lb .pvmsg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#f3f2ee;font-size:17px;background:var(--blue)}
+.lb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.note{margin-top:14px;color:#a3a3ae;font-size:14px}
+.also{margin-top:clamp(40px,5vw,72px);border-top:1px solid #2a2b33;padding-top:20px;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:16px}
+.also ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}
+.also li{font-weight:700;font-stretch:110%}
+.also li span{color:#a3a3ae;font-weight:400;font-stretch:100%;margin-left:8px;font-size:14px}
+.nle{margin-top:28px;border:2px solid var(--line)}
+.ruler,.lane{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr)}
+.ruler{border-bottom:2px solid var(--line)}
+.ruler .lab,.lane .lab{padding:10px 14px;border-right:2px solid var(--line)}
+.ticks{position:relative;height:38px}
+.ticks span{position:absolute;top:12px;transform:translateX(-50%);color:var(--soft)}
+.lane{border-bottom:1px solid var(--hair)}
+.lane:last-child{border-bottom:0}
+.lane .lab b{display:block;font-size:15px;font-weight:700;line-height:1.2}
+.lane .lab span{color:var(--soft);font-size:13px}
+.clipz{position:relative;background:repeating-linear-gradient(90deg,var(--hair) 0 1px,transparent 1px calc(100%/22))}
+.clipz i{position:absolute;top:12px;bottom:12px;background:var(--blue);border-left:3px solid rgba(255,255,255,.6)}
+.lane.now .clipz i{background:var(--red)}
+.nle-body{position:relative}
+.now-line{position:absolute;top:0;bottom:0;width:2px;background:var(--red);z-index:2}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);margin-top:48px}
+.about .say{font-size:clamp(24px,2.7vw,36px);line-height:1.18;font-weight:600;font-stretch:90%;letter-spacing:-.015em;max-width:none}
+.about .say em{font-style:normal;color:var(--blue)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:28px 0}
+.figs div{background:var(--bg);padding:20px}
+.figs b{display:block;font-size:clamp(56px,7vw,96px);font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.04em}
+.figs span{color:var(--soft);font-size:15px}
+.layers{border:2px solid var(--line);align-self:start}
+.layers .t{padding:10px 14px;border-bottom:2px solid var(--line);display:flex;justify-content:space-between}
+.layers .l{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--hair);font-weight:600}
+.layers .l:last-child{border-bottom:0}
+.layers .sw{width:14px;height:14px;outline:1px solid var(--hair)}
+.layers .mono{color:var(--soft)}
+
+.end{background:var(--red);color:var(--white)}
+.end h2{font-size:clamp(54px,13vw,200px);font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.04em}
+.end h2 .slim{font-stretch:62%;font-weight:300}
+.end .row2{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:40px}
+.end p{font-size:20px;max-width:44ch;margin:0}
+.end .soon{border:2px dashed var(--white);padding:12px 18px;font-weight:700}
+footer{background:#0b0b10;color:#f3f2ee;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px}
+
+@keyframes blink{50%{opacity:0}}
+@keyframes morph{0%,100%{border-radius:50%;transform:rotate(0)}25%{border-radius:0;transform:rotate(90deg)}50%{border-radius:50% 50% 0 0;transform:rotate(180deg)}75%{border-radius:0 50%;transform:rotate(270deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes sweep{from{left:0}to{left:100%}}
+@keyframes rx{from{left:0}to{left:100%}}
+@keyframes ry{from{top:100%}to{top:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:900px){.bar nav{display:none}.bar{grid-template-columns:1fr auto}.lede,.about{grid-template-columns:minmax(0,1fr)}.go{justify-content:flex-start}.svc{grid-template-columns:minmax(0,1fr) 120px}.svc p{grid-column:1/-1;grid-row:2}.keys{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.keys::before,.playhead{display:none}}
+@media(max-width:639px){.lb .mid{flex-wrap:wrap;justify-content:center}.lb .box{order:-1;flex-basis:auto}}
+@media(max-width:560px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.ruler,.lane{grid-template-columns:minmax(0,8.5em) minmax(0,1fr)}.lane .lab span{display:none}.head{grid-template-columns:minmax(0,1fr)}.head .mono{text-align:left}}
+</style>
+</head>
+<body>
+<div class="bar pad">
+  <a class="logo" href="#top">STEVEINLOOP</a>
+  <div class="tc mono"><span class="rec"></span><span id="tc">00:00:00:00</span></div>
+  <nav><a href="#services">Services</a><a href="#work">Work</a><a href="#timeline">Timeline</a><a href="#contact">Contact</a></nav>
+</div>
+
+<header class="hero pad" id="top">
+  <div class="grid"></div>
+  <div class="in">
+    <div class="meta mono"><span>Esteban Wolman</span><span>Senior Video &amp; Motion Producer</span><span>Buenos Aires · Remote</span></div>
+    <h1>
+      <span class="row">Video <span class="blob" aria-hidden="true"></span> that</span>
+      <span class="row"><span class="slim">moves</span> tech <span class="ring" aria-hidden="true"></span></span>
+      <span class="row">brands.</span>
+    </h1>
+    <div class="lede">
+      <div>
+        <p class="who">Motion design, video ads and AI video production.</p>
+        <p>10+ years making video for global tech brands, from B2B cybersecurity to consumer apps with millions of users. I take a piece from concept to delivery: script review, storyboard, motion, edit and final cut for web, YouTube and paid social.</p>
+      </div>
+      <div class="go">
+        <a class="btn solid" href="#contact">Start a project →</a>
+        <a class="btn" href="#work">See the work</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="tick"></div></div>
+
+<section class="sec pad" id="services">
+  <div class="in">
+    <div class="head"><h2>Services</h2><span class="mono">6 layers · easing included</span></div>
+    <div id="svcs"></div>
+  </div>
+</section>
+
+<section class="sec pad proc">
+  <div class="in">
+    <div class="head"><h2>How a piece gets made</h2><span class="mono">concept → final cut</span></div>
+    <div class="keys" id="keys"><div class="playhead" aria-hidden="true"></div></div>
+  </div>
+</section>
+
+<section class="sec pad work" id="work">
+  <div class="in">
+    <div class="head"><h2>Selected work</h2><span class="mono" id="wcount"></span></div>
+    <div id="reel"></div>
+    <p class="note mono" id="pnote"></p>
+    <div class="also"><span class="mono" style="color:#a3a3ae">Also produced · video coming</span><ul>
+      <li>SecureChain<span>product video, 2026</span></li>
+      <li>Open Source Landscape Report<span>report video for TuxCare, 2026</span></li>
+      <li>KernelCare Enterprise<span>product explainer, 2025</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="sec pad" id="timeline">
+  <div class="in">
+    <div class="head"><h2>Timeline</h2><span class="mono">2005 → now · 9 tracks</span></div>
+    <div class="nle">
+      <div class="ruler"><div class="lab mono">Track</div><div class="ticks mono" id="ticks"></div></div>
+      <div class="nle-body" id="lanes"></div>
+    </div>
+    <div class="about">
+      <div>
+        <p class="say">I'm the go-to person for <em>AI video production</em> on my team, mixing generative tools with classic motion design to ship faster without losing quality.</p>
+        <p>Beyond my own output I've mentored designers at Lightricks, briefed and coordinated freelance designers on animated product videos, and led direct-response creative strategy at Mott &amp; Bow. I work closely with performance teams and design with CTR, ROI and CAC in mind.</p>
+        <div class="figs">
+          <div><b>10+</b><span>years in video and motion</span></div>
+          <div><b>3½</b><span>years teaching motion design at Universidad de Palermo</span></div>
+        </div>
+      </div>
+      <div class="layers">
+        <div class="t mono"><span>Toolkit</span><span id="lc"></span></div>
+        <div id="tools"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pad end" id="contact">
+  <div class="in">
+    <h2>Let's make<br><span class="slim">something</span> move.</h2>
+    <div class="row2">
+      <p>Explainers, ad campaigns, social content or an AI production workflow for your team. Tell me what you need to move.</p>
+      <span class="soon">Contact details coming soon</span>
+    </div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbt"><div class="top" id="lbtop"><b id="lbt"></b><span class="mono" id="lbn"></span><button class="x" id="lbx" type="button" aria-label="Close video">✕</button></div><div class="mid" id="lbmid"><button class="x nav" id="lbp" type="button" aria-label="Previous video">←</button><div class="box" id="lbbox"></div><button class="x nav" id="lbf" type="button" aria-label="Next video">→</button></div></div>
+<footer class="pad mono"><span>© 2026 Esteban Wolman</span><span>steveinloop</span></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S=[
+ ['Motion graphics & brand animation','Animated logos, openers, loops and motion identities in After Effects, Illustrator and Cinema 4D.',[.7,0,.3,1]],
+ ['Explainer & product videos','From script to storyboard to animation. Technical products, explained clearly.',[.25,.1,.25,1]],
+ ['Video ads for paid social','Creatives for paid social and YouTube built with performance teams, for CTR, ROI and CAC.',[.9,0,.1,1]],
+ ['UGC-style content','Short pieces with a native social feel, ready to test angles and messages.',[.3,1.4,.6,1]],
+ ['AI video production','Generative video, AI voiceover and AI-assisted concepting, combined with classic motion.',[.5,0,.1,1]],
+ ['Creative strategy','Direct-response ideas, angles and scripts that tell one story to one audience.',[.6,-.3,.4,1.3]]
+];
+const curve=b=>{const W=120,H=72,x=v=>v*W,y=v=>H-v*H;return `<div class="cw"><svg class="curve" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="ax" d="M0 ${H}H${W}M0 ${H}V0"/><path class="h" d="M0 ${H}L${x(b[0])} ${y(b[1])}M${W} 0L${x(b[2])} ${y(b[3])}"/><path d="M0 ${H}C${x(b[0])} ${y(b[1])} ${x(b[2])} ${y(b[3])} ${W} 0"/><circle cx="${x(b[0])}" cy="${y(b[1])}" r="3.5"/><circle cx="${x(b[2])}" cy="${y(b[3])}" r="3.5"/></svg><span class="dx"><span class="dy" style="animation-timing-function:cubic-bezier(${b.join(',')})"></span></span></div>`};
+$('svcs').innerHTML=S.map(s=>`<div class="svc"><h3>${s[0]}</h3><p>${s[1]}</p>${curve(s[2])}</div>`).join('');
+const K=[['Concept','Idea and angle'],['Script','Review and polish'],['Storyboard','Frames and shot list'],['Motion','Design and animation'],['Edit','Pace, voice, music'],['Delivery','Web, YouTube, social']];
+$('keys').insertAdjacentHTML('beforeend',K.map(k=>`<div><span class="d"></span><b>${k[0]}</b><span>${k[1]}</span></div>`).join(''));
+const words=['Motion design','Video ads','Explainers','AI video','Brand animation','UGC','Creative strategy','Product videos'].map(w=>`<span>${w}<i></i></span>`).join('');
+$('tick').innerHTML=words+words;
+const B='#1d34ff',R='#ff3b1d',I='#0b0b10',Wt='#ffffff';
+const G=[
+ ['16:9','Brand & product films','Horizontal pieces for web, YouTube and presentations.','16/9','300px',[
+  [1256778085,'Industry Report 2025','01:00','2239887186-a236a7f50e525e9bd1bb7093bb21417401ceb70225918612b2d1ef8a8ed3f77e'],[1256778084,'TuxCare Radar · Ad','00:48','2239887183-b6b0153d1d32d8f491f3c6fb638809be93c3a8ed46a49de9f333962689c2b000'],[1256776920,'Rent and Fun','00:59','2239885188-d693ec2270ede362abc0f6693fdcde2b357607a28d09f018a6a2d40e84983ba5'],[1256774342,'Administración','00:59','2239880920-ddc9e71ec33a8b469e2e7f006db1c41eb3c4b934cb6ab159fd9f1438b122f374'],[1256774379,'Latech','00:27','2239880942-c7936e675f0703ba5c23a375746ee2ff3f10f464b8664452f1c581e5d7c1aca5'],[1256774387,'Retro Fest','00:11','2239880961-69710d37822610384bfaee982d339604af7bda901647d4661c57dd9cf0521e02'],[1256774338,'Asterdata','00:10','2239880897-f1e78c524e45f55f5c4dc5e2babeeb48f294797a1d6047da2ff5ff32016a3e9d'],[1256774353,'BP Clean','00:08','2239880928-d570cca9c63961bb59f059074aab4777c827681f5499e5f88c96fe567c67f6fd'],[1256774398,'Verbose Mode · TuxCare','00:07','2239880997-6d71556e4f5588c84552330bb57ed17b5a145f59f520d3efe3324ba1da4bf16e']]],
+ ['9:16','App & performance ads','Vertical ads for Stories, Reels and TikTok, built around CTR, ROI and CAC.','9/16','170px',[
+  [1256776897,'Facetune · Tutorial','00:42','2239885196-6b2a433693a4e2514bb0cdc571cc52278dae703a4241e6765676838fb64c5cbf'],[1256776892,'Facetune · Purple','00:14','2239885144-554cd3e80247290da5cf337b495d365d61039d572de832811767e3fde7c9e3e0'],[1256776942,'Videoleap · Pick','00:20','2239885239-f47822ded9514484b7852b105447097125dfdd360b85f0a450a3db7b201a5da1'],[1256776860,'Beatleap · Organic','00:34','2239885108-3d70c2741cec05ae2903853cdbcdc0c59766357f095678dbaf667d1fd4eae70d'],[1256776861,'Beatleap · Mistakes','00:22','2239885106-d0679c881519bdd9d13d6b4de0e253386482c618700640d0ed00375484d0d918'],[1256776874,'Boosted · Live','00:35','2239885125-1b42f569b2d4c7944ab015c586b20e9498a1bee80c3ea5b9aea0665caf6a64af'],[1256776858,'Boosted · Customers','00:22','2239885091-361ff9aaa21555de381b75652fda7695b04579292c3b79c9a4d9464430c9ba32'],[1256776883,'Boosted · Production','00:11','2239885112-aa63e061e7994b2d49bd8bb0475f2ab85934bb6bdc1686ae96b1705a61f2c351'],[1256776859,'Boosted · Baby','00:09','2239885079-5c7c1b2a53677ef2ab2210552325e287dc25ca10ac1a546adcd944ddc08a74e0'],[1256776961,'WPT Casino','00:30','2239885261-a39a6aa779a12871b8aa7ac0f3a008d7da05f24b719d391b60d7e400c92245c6'],[1256776919,'Miami Tengo Pasos','00:27','2239885235-7c83e5fc7c5d373c8104d8f07c265baaa53a3434059420e478b2e7a5ff6f8953'],[1256776912,'Jax Pool','00:15','2239885183-98a901d97e9cce3a7884b0fb64739aaa30e5bd9d4c3070d0195889c00d1ea4f3']]],
+ ['4:5','Direct-response social','Feed ads written and cut to tell one story to one audience.','4/5','210px',[
+  [1004921268,'Mott & Bow','00:32','1921501934-86e6d317bdc61ee2df65fb3b817243a8445928767afe5fcfc0647b1859591848'],[1256776885,'D13 · V1 · B','00:33','2239885155-345a42fd8f40a31c8e8d709985b27cb1a30691698cda2c58d8b9dde9a2cbc141'],[1256776889,'D14 · V3 · A','00:23','2239885160-54563ea451e8f46c1c97bd621bd41b67e3f5471302bae4dae4eaf6cc8e68778a'],[1256776935,'MD · D1 · V1 · A','00:19','2239885229-a48e360d138c4bf9c19c69f2a21a40672183ada024e358b916f133a1b4c43493'],[1256776938,'MD · D1 · V1 · C','00:16','2239885237-6483554b87369fed4cba46c991c45635f8ea52bed00ddd946cec8b9d81125401']]],
+ ['1:1','Loops & logo animations','Short loops, animated marks and motion tests.','1/1','150px',[
+  [1256774383,'Podium','00:27','2239880965-a69128e1581ac049b37ba5332938aa21469c84b40e4131457013e54230c97b3e'],[1256774358,'Button','00:25','2239880946-56d29946a7f288505c6416af32f8afac8e184c7edd93cbd4a40dbc35303863b3'],[1256774410,'Working','00:19','2239881089-67b56069c6481eb9e77aca917cbd0286ccc5897149465cb2b42869e51a3d03c0'],[1256774390,'Spiral','00:07','2239880973-24215b07b19c446611e6032ae6e5e1cdc442125b8e9a51c54418fb2c85010408'],[1256774340,'Aprender de Grandes','00:06','2239880899-a6070bf8249e9d8bbef8de41d04055191d3196ce4a867b8888ae5afcb26e8991'],[1256774339,'Abstract','00:06','2239880898-1ec114ae440605a5068e0a2abe032f669a6cd6f4ca2b4e5c713709a023d94014'],[1256774396,'SSPM logo','00:05','2239880979-96b27bb7f16a266a5ffe25b6f9884810eeb3e1d7a1154e7aa8502e813af52eb1'],[1256774388,'Shapes','00:05','2239880963-0767743ae4fd6bded2e58eb9cb8473b94816d47ed7196ab4c8525c859ede1eb9'],[1256774397,'Toaster','00:04','2239881001-565a865058dd8acf098a4ef2540fa89fd521e85007a52988540f42fc72ba6b79'],[1256774375,'Falcon','00:04','2239880950-3e97c8dbd13c03fa5588ac25210c9fe23dc82a8a3b1c76893c6c20ae02c15f97'],[1256774382,'Logo','00:03','2239880964-8d9dddc257d2bb9e4241c93f7345ec6203b5413bf0bad708f68912978a46364a'],[1256774376,'Faro','00:03','2239880937-87609aced097f8370b556dc41f9a1d759275ba76e19dc87f13fbfb1d3413eccf'],[1256774360,'Donut','00:03','2239880934-99ff1bf63018336d62e6867838e7323281e8d7aa2366a5b181c70b80588ee54b']]]
+];
+const pal=[[B,Wt],[R,Wt],[Wt,I],['#1b1c24',Wt]];
+const live=!self.claude&&!/claude|anthropic/i.test(location.hostname);
+const src=id=>`https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
+let n=0,k=0;
+$('reel').innerHTML=G.map(g=>`<div class="grp"><div class="gh"><b>${g[0]}</b><h3>${g[1]}</h3><span>${g[2]}</span></div><div class="bin" style="--w:${g[4]}">${g[5].map(v=>{const c=pal[k++%4],d=k%2?B:R;n++;const inner=`<img src="https://i.vimeocdn.com/video/${v[3]}-d_640?region=us" alt="" loading="lazy" data-c="${c[0]}" data-t="${c[1]}"><span class="gr"></span><span class="sh"></span><span class="tc2 mono"><span>${g[0]}</span><span>${v[2]}</span></span><span class="pl"></span><span class="nm">${v[1]}</span>`;const st=`--r:${g[3]};--c:${d};--t:#fff`;return `<figure class="clip"><button class="pv" type="button" data-id="${v[0]}" style="${st}" aria-label="Play ${v[1]}">${inner}</button></figure>`}).join('')}</div></div>`).join('');
+const fall=i=>{const p=i.parentNode;p.style.setProperty('--c',i.dataset.c);p.style.setProperty('--t',i.dataset.t);i.nextElementSibling.remove();i.remove()};
+document.querySelectorAll('.pv img').forEach(i=>{if(i.complete&&!i.naturalWidth)fall(i);else i.addEventListener('error',()=>fall(i))});
+$('wcount').textContent=n+' clips · 4 formats';
+$('pnote').textContent=live?'':'Preview: Vimeo players can\u2019t load inside the Claude preview. On your own copy of the site each video plays in a large player over the page.';
+const lb=$('lb'),box=$('lbbox'),top=$('lbtop');let last=null;
+const size=()=>{const r=+box.dataset.r||16/9,w=Math.min(innerWidth-(innerWidth<640?32:172),(innerHeight-(innerWidth<640?200:120))*r,1280);box.style.width=w+'px';box.style.height=w/r+'px';top.style.width=Math.min(innerWidth-32,w+(innerWidth<640?0:140))+'px'};
+const close=()=>{lb.classList.remove('on');box.innerHTML='';document.body.style.overflow='';if(last)last.focus()};
+const all=[...document.querySelectorAll('#reel button.pv')];let cur=-1;
+const show=n=>{n=(n+all.length)%all.length;cur=n;const b=all[n];const [x,y]=b.style.getPropertyValue('--r').split('/').map(Number);box.dataset.r=x/y;$('lbt').textContent=b.querySelector('.nm').textContent;$('lbn').textContent=(n+1)+' / '+all.length;box.innerHTML='';if(live){const f=document.createElement('iframe');f.src=src(b.dataset.id);f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');box.appendChild(f)}else{const m=document.createElement('div');m.className='pvmsg';m.textContent='The Claude preview can\u2019t show Vimeo players. Open your index.html in Chrome, or the live site, and the video plays right here.';box.appendChild(m)}size()};
+$('reel').addEventListener('click',e=>{const b=e.target.closest('button.pv');if(!b)return;last=b;show(all.indexOf(b));lb.classList.add('on');document.body.style.overflow='hidden';$('lbx').focus()});
+$('lbx').addEventListener('click',close);
+$('lbp').addEventListener('click',()=>show(cur-1));
+$('lbf').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbmid')close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'){e.preventDefault();show(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1)}});
+addEventListener('resize',()=>{if(lb.classList.contains('on'))size()});
+const a=2005,b=2027,pc=v=>(v-a)/(b-a)*100;
+$('ticks').innerHTML=[2005,2010,2015,2020,2025].map(y=>`<span style="left:${Math.max(4,pc(y))}%">${y}</span>`).join('');
+const X=[
+ ['CloudLinux · TuxCare','Senior Video & Motion Producer',[[2024.67,2026.96]],1],
+ ['Mott & Bow','Creative Strategist',[[2022.42,2022.75]]],
+ ['Lightricks','Creative Marketing Designer',[[2019.58,2021.96]]],
+ ['Casino Buenos Aires','Motion Designer',[[2018.08,2019.12]]],
+ ['Wormhole','Content Designer',[[2016.5,2017.96]]],
+ ['Genomma Lab','Sr. Motion Graphic Designer',[[2011.67,2013.62],[2016.08,2016.46]]],
+ ['Universidad de Palermo','Teacher',[[2009.17,2012.62]]],
+ ['Fox Latin American Channels','Creative Graphic Designer',[[2006.83,2008.2]]],
+ ['Canal 9','Post-producer',[[2005.17,2005.9]]]
+];
+const lanes=$('lanes');
+lanes.innerHTML=X.map(x=>`<div class="lane${x[3]?' now':''}"><div class="lab"><b>${x[0]}</b><span>${x[1]}</span></div><div class="clipz">${x[2].map(s=>`<i style="left:${pc(s[0]).toFixed(2)}%;width:${Math.max(1,pc(s[1])-pc(s[0])).toFixed(2)}%"></i>`).join('')}</div></div>`).join('');
+const nl=document.createElement('div');nl.className='now-line';lanes.appendChild(nl);
+const place=()=>{const c=lanes.querySelector('.clipz');if(c)nl.style.left=(c.offsetLeft+c.offsetWidth*pc(2026.96)/100)+'px'};
+const ro=new ResizeObserver(place);ro.observe(lanes);place();
+const T=[['After Effects',B],['Premiere',B],['Illustrator',R],['Cinema 4D',I],['ElevenLabs',R],['HeyGen',B],['Higgsfield',R],['Google Flow (Veo)',B],['N8N',I],['Claude',R],['ChatGPT',I]];
+$('tools').innerHTML=T.map(t=>`<div class="l"><span class="sw" style="background:${t[1]}"></span><span>${t[0]}</span><span class="mono">fx</span></div>`).join('');
+$('lc').textContent=T.length+' layers';
+const t0=performance.now(),tc=$('tc'),p=n=>String(n).padStart(2,'0');
+const run=()=>{const s=(performance.now()-t0)/1000;tc.textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s/60)%60)}:${p(Math.floor(s)%60)}:${p(Math.floor(s*25)%25)}`};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(run,40);
+}
+</script>
+</body>
+</html>
